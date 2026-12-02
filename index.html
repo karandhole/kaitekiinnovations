@@ -8,7 +8,7 @@
     content="Kaiteki Innovations builds dignity-first assistive sanitation and inclusive infrastructure solutions for hospitals, institutions, governments, and accessibility partners.">
   <title>Kaiteki Innovations | Designing Accessible Futures</title>
   <style>
-    :root {
+:root {
       color-scheme: light;
       --bg: oklch(1 0 0);
       --surface: oklch(0.975 0.006 245);
@@ -603,21 +603,78 @@
       color: var(--primary);
     }
 
-    .product-card {
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    .product-card img {
+    /* GUKO premium two-image gallery */
+    .guko-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+      align-items: start;
       width: 100%;
-      min-height: 32rem;
-      object-fit: cover;
+      min-width: 0;
     }
 
-    .product-card figcaption {
-      padding: var(--space-5, 1.25rem) var(--space-6);
-      color: var(--muted);
+    .guko-image-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--primary) 12%, transparent);
+      border-radius: 1.25rem;
+      background: var(--bg);
+      box-shadow: 0 12px 34px color-mix(in oklch, var(--primary-deep) 10%, transparent);
+      transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+    }
+
+    .guko-image-card:hover,
+    .guko-image-card:focus-within {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 44px color-mix(in oklch, var(--primary-deep) 16%, transparent);
+    }
+
+    .guko-image-card img {
+      display: block;
+      width: 100%;
+      height: clamp(18rem, 30vw, 25rem);
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      /* padding: clamp(0.75rem, 1.5vw, 1.25rem); */
+      background: #f5f7f8;
+      transition: transform 450ms var(--ease-out);
+    }
+
+    .guko-image-card:hover img {
+      transform: scale(1.025);
+    }
+
+    .guko-image-caption {
+      position: static;
+      padding: 1.1rem 1.25rem 1.25rem;
+      color: var(--primary-deep);
+      background: var(--bg);
+      border-top: 1px solid color-mix(in oklch, var(--primary) 10%, transparent);
+    }
+
+    .guko-image-caption h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0;
+      color: var(--primary-deep);
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .guko-image-caption h3::before {
+      flex: 0 0 0.35rem;
+      width: 0.35rem;
+      height: 1.35rem;
+      border-radius: 99px;
+      content: "";
+      background: var(--primary);
     }
 
     .deployment-section {
@@ -1028,6 +1085,11 @@
         clip-path: inset(0);
       }
     }
+.guko-image-card,
+  .guko-image-card img {
+    min-height: 24rem;
+  }
+
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1098,6 +1160,11 @@
         min-height: 36rem;
       }
 
+      .guko-image-card img {
+        height: 22rem;
+      }
+
+
       .deployment-section .section::before {
         display: none;
       }
@@ -1146,6 +1213,15 @@
         width: min(100% - 2rem, 1180px);
       }
 
+      .guko-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .guko-image-card img {
+        height: 20rem;
+      }
+
+
       .bento-grid {
         display: flex;
         flex-direction: column;
@@ -1178,6 +1254,8 @@
         width: 100%;
       }
     }
+
+
   </style>
 </head>
 
@@ -1314,46 +1392,108 @@
         </div>
       </div>
     </section>
+<section
+  id="guko"
+  class="section guko-section reveal"
+  aria-labelledby="guko-title"
+>
+  <div>
+    <span class="chapter-label">Meet GUKO</span>
 
-    <section id="guko" class="section guko-section reveal" aria-labelledby="guko-title">
-      <div>
-        <span class="chapter-label">Meet GUKO</span>
-        <h2 id="guko-title">A patented non-electric bidet system for independent hygiene accessibility.</h2>
-        <p class="lead">GUKO retrofits directly onto existing western-style toilets without additional space or
-          structural modifications.</p>
-        <ul class="feature-list" aria-label="GUKO features">
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            <div><strong>Dual accessibility:</strong> hand actuator and foot pedal options for different mobility needs.
-            </div>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v18M5 8h14M7 16h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <div><strong>Non-electric system:</strong> mechanical water-pressure design requiring zero electricity.
-            </div>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12a7 7 0 0 1 14 0v6H5v-6Z" stroke="currentColor" stroke-width="2" />
-              <path d="M9 18v-6a3 3 0 0 1 6 0v6" stroke="currentColor" stroke-width="2" />
-            </svg>
-            <div><strong>Retrofit friendly:</strong> made for homes, hospitals, institutions, public infrastructure, and
-              event deployments.</div>
-          </li>
-        </ul>
-      </div>
-      <figure class="product-card">
-        <img src="assets/guko-retrofit-bidet-product.png"
-          alt="Retrofit bidet system with manual hand lever and foot pedal installed beside an accessible toilet">
-        <figcaption>Concept visual for GUKO-style retrofit accessibility. Final deployments may vary by installation
-          environment.</figcaption>
-      </figure>
-    </section>
+    <h2 id="guko-title">
+      A patented non-electric bidet system for independent hygiene accessibility.
+    </h2>
+
+    <p class="lead">
+      GUKO retrofits directly onto existing western-style toilets without
+      additional space or structural modifications.
+    </p>
+
+    <ul class="feature-list" aria-label="GUKO features">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 12h16M14 6l6 6-6 6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div>
+          <strong>Dual accessibility:</strong>
+          hand actuator and foot pedal options for different mobility needs.
+        </div>
+      </li>
+
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 3v18M5 8h14M7 16h10"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div>
+          <strong>Non-electric system:</strong>
+          mechanical water-pressure design requiring zero electricity.
+        </div>
+      </li>
+
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12a7 7 0 0 1 14 0v6H5v-6Z"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M9 18v-6a3 3 0 0 1 6 0v6"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+        <div>
+          <strong>Retrofit friendly:</strong>
+          made for homes, hospitals, institutions, public infrastructure,
+          and event deployments.
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Two GUKO images -->
+  <div class="guko-gallery">
+
+    <!-- Image 1 -->
+    <figure class="guko-image-card">
+      <img
+        src="assets/img1.jpeg"
+        alt="GUKO bidet system hand actuator"
+        loading="lazy"
+      />
+
+      <figcaption class="guko-image-caption">
+        <h3>Hand and Pedal version </h3>
+      </figcaption>
+    </figure>
+
+    <!-- Image 2 -->
+    <figure class="guko-image-card">
+      <img
+        src="assets/img2.jpeg"
+        alt="GUKO bidet system foot pedal"
+        loading="lazy"
+      />
+
+      <figcaption class="guko-image-caption">
+        <h3>Hand version</h3>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
 
     <section id="deployments" class="deployment-section">
       <div class="section deployment-grid">
